@@ -27,21 +27,22 @@ The checker and new witness are licensed under Apache 2.0. No part of the manusc
 
 ## Kernel replay
 
-The default build includes all 70 batches and their aggregate proof. To check just the numerical implication and its application, run
+The default build includes all 70 batches and their aggregate proof. Run the commands in this section from the repository root. To check just the numerical implication and its application, run
 
 ```bash
 lake build ATSP.Certificate.Tour.Application
 ```
 
-To audit those inputs, run the following in a fresh checkout. Regeneration overwrites the generated Lean files in place.
+To reproduce the Lean sources, generate a fresh copy in an empty temporary directory and compare it with the checked-in files. This leaves the checkout unchanged.
 
 ```bash
-python3 certificates/tour/replay.py certificates/tour/tour.jsonl.xz
+replay_dir=$(mktemp -d)
+python3 certificates/tour/replay.py certificates/tour/tour.jsonl.xz --out "$replay_dir"
+diff -qr ATSP/Certificate/Tour/Replay "$replay_dir"
 sha256sum --check certificates/tour/replay.sha256
-git diff --exit-code -- ATSP/Certificate/Tour/Replay
 ```
 
-The optional checksum step compares the default expansion against all 71 sources checked in the independent replay. Different grouping and the optional compact representation intentionally change those files. The Lean kernel checks the arithmetic independently of those hashes.
+An empty diff means the generator reproduced all 71 files. The checksum step verifies each checked-in file against its recorded digest. Different grouping and the optional compact representation intentionally change those files. The Lean kernel checks the arithmetic independently of those hashes.
 
 The generated `Replay.all_excluded` checks all 279 scale rows and 25 threshold choices per row. [Application.lean](../../ATSP/Certificate/Tour/Application.lean) proves three statements in `ATSP.Certificate.Tour.Table.Replay`.
 

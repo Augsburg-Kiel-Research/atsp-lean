@@ -4,7 +4,7 @@ name: Lean
 on:
   push:
     branches: [main]
-    paths: ['**.lean', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'verify.sh', '.github/workflows/lean.yml']
+    paths: ['**.lean', 'certificates/tour/**', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'verify.sh', '.github/workflows/lean.yml']
   pull_request:
   workflow_dispatch:
 
@@ -26,6 +26,12 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - name: Reproduce all 71 Lean certificate files from the rational witness
+        run: |
+          replay_dir=$(mktemp -d)
+          python3 certificates/tour/replay.py certificates/tour/tour.jsonl.xz --out "$replay_dir"
+          diff -qr ATSP/Certificate/Tour/Replay "$replay_dir"
+          sha256sum --check certificates/tour/replay.sha256
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
         with:
           auto-config: 'false'
