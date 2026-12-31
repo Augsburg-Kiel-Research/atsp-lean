@@ -1,0 +1,37 @@
+{
+  "title": "Lean formalization of Approximating asymmetric tours and paths",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Jansen, Klaus",
+      "affiliation": "Kiel University"
+    },
+    {
+      "name": "Mömke, Tobias",
+      "affiliation": "University of Augsburg",
+      "orcid": "0000-0002-2509-6972"
+    },
+    {
+      "name": "Wambsganz, Corinna",
+      "affiliation": "Kiel University"
+    }
+  ],
+  "description": "Lean 4 formalization of Approximating asymmetric tours and paths, Hexagon 2612.12539v1. On a directed rational metric with n ≥ 2 vertices, the tour costs at most min(⌊log₂ n⌋, 5.664071 − 7.755/n) times the circulation LP optimum. For every fixed positive rational ε, one Hamiltonian path between prescribed distinct endpoints costs at most (5.664071 + ε) times the optimum path cost and at most 8.995130 times the path LP optimum. Both LP comparisons allow real arc amounts. The proofs include deterministic multitape machines with polynomial time and space bounds in the binary input length. A separate path LP algorithm needs no tolerance parameter. Lean checks all 6,975 affine exclusions in a regenerated rational certificate for Proposition 2.",
+  "license": "Apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "asymmetric traveling salesman problem",
+    "approximation algorithms",
+    "combinatorial optimization",
+    "linear programming",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://hexagonmath.org/2612.12539v1",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}

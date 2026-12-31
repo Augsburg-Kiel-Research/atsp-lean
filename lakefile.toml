@@ -1,0 +1,23 @@
+name = "atsp"
+version = "0.1.0"
+license = "Apache-2.0"
+defaultTargets = ["ATSP", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier"
+rev = "f18cfe4f675c142f9502e3cc33191ad2d4212ee0"
+
+[[lean_lib]]
+name = "ATSP"
+
+[[lean_lib]]
+name = "Challenge"
+leanOptions = { warningAsError = false }
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Lean
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.lean', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'verify.sh', '.github/workflows/lean.yml']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: 2
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          lake-check: 'false'
+      - name: Fetch the Mathlib imports of the library and both comparison modules
+        run: |
+          df -h .
+          lake exe cache get ATSP Solution Challenge
+          df -h .
+      - name: Check the rational certificate in Lean
+        run: lake build ATSP.Certificate.Tour.Replay.All
+      - name: Build the library and both comparison modules
+        run: |
+          df -h .
+          lake build ATSP Solution Challenge
+      - name: Verify the default build, run tests and audit all declarations
+        run: |
+          df -h .
+          free -h
+          ./verify.sh

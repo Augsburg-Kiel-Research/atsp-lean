@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ATSP.Palomar.binaryTour",
+    "ATSP.Palomar.binaryPath",
+    "ATSP.Palomar.binarySharp",
+    "ATSP.Palomar.pathLP",
+    "ATSP.Palomar.bothPaths",
+    "ATSP.Palomar.finiteTour",
+    "ATSP.Palomar.tour",
+    "ATSP.Palomar.prescribedPath",
+    "ATSP.Palomar.pathAtTwo",
+    "ATSP.Palomar.six",
+    "ATSP.Palomar.logarithmic",
+    "ATSP.Palomar.smallInstances",
+    "ATSP.Palomar.looplessCover",
+    "ATSP.Palomar.tourPrices",
+    "ATSP.Palomar.pathPrices",
+    "ATSP.Palomar.rankSplit",
+    "ATSP.Palomar.subtreeSplit",
+    "ATSP.Palomar.pricedSeed"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

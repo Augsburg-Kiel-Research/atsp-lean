@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the software version you use and the paper listed under references."
+title: "Lean formalization of Approximating asymmetric tours and paths"
+authors:
+  - family-names: Jansen
+    given-names: Klaus
+    affiliation: Kiel University
+  - family-names: Mömke
+    given-names: Tobias
+    affiliation: University of Augsburg
+    orcid: "https://orcid.org/0000-0002-2509-6972"
+  - family-names: Wambsganz
+    given-names: Corinna
+    affiliation: Kiel University
+license: Apache-2.0
+repository-code: "https://github.com/Augsburg-Kiel-Research/atsp-lean"
+references:
+  - type: article
+    title: "Approximating asymmetric tours and paths"
+    authors:
+      - family-names: Jansen
+        given-names: Klaus
+      - family-names: Mömke
+        given-names: Tobias
+      - family-names: Wambsganz
+        given-names: Corinna
+    collection-title: Hexagon
+    number: "2612.12539v1"
+    year: 2026
+    date-published: "2026-12-30"
+    url: "https://hexagonmath.org/2612.12539v1"
+keywords:
+  - asymmetric traveling salesman problem
+  - approximation algorithms
+  - Lean 4

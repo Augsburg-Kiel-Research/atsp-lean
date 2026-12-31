@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Asymmetric tours and paths in Lean"
+  authors: ["Klaus Jansen", "Tobias Mömke", "Corinna Wambsganz"]
+  responsible_maintainers: ["Tobias Mömke"]
+  license: Apache-2.0
+  description: >-
+    We prove approximation guarantees on finite directed rational metrics
+    with rational or real LP variables. A Hamiltonian tour costs at most 5.664071
+    times every feasible circulation cost. For n ≥ 2 the coefficient improves
+    to the smaller of ⌊log₂ n⌋ and 5.664071 − 7.755/n. For distinct prescribed
+    endpoints and every rational ε > 0, there exists a Hamiltonian path meeting
+    both bounds simultaneously. Its cost is at most (5.664071 + ε) times
+    every spanning walk cost and at most 8.995130 times every feasible path
+    LP cost. We prove deterministic polynomial time and space in the binary
+    input length for the tour and path algorithms. The tolerance is fixed.
+    The tour argument uses a regenerated numerical witness verified in Lean,
+    including all 6,975 affine exclusions.
+classification:
+  arxiv: [cs.DS, math.CO]
+  msc2020: [68W25, 90C27, 03B35]
+sources:
+  - title: "Approximating asymmetric tours and paths"
+    authors: ["Klaus Jansen", "Tobias Mömke", "Corinna Wambsganz"]
+    id: "https://hexagonmath.org/2612.12539v1"
+    type: paper
+    location: "Theorems 1–3 (approximation and running time), Propositions 1–6 (cost bounds and certificate), Appendices A–L"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Tobias Mömke directed the development. The paper remains on Hexagon.
+      The registration interface describes only the results already proved.
+related_formalizations:
+  - id: "https://github.com/Alimi-Moemke-Research/wtap-lean/tree/6df0fc79ac653f3561065491e1ebe4af4421e2c4/Uniform/Frontier"
+    relationship: adapts
+    note: >-
+      The files in ATSP/Runtime/Hom adapt the Apache-2.0 homogeneous
+      feasibility solver. THIRD_PARTY.md identifies the source modules.
+  - id: "https://github.com/Augsburg-Kiel-Research/sap-lean/tree/9aa75ab745901ca9045f80d2f3918f0e012fb70d/SAP"
+    relationship: adapts
+    note: >-
+      The files in ATSP/Machine adapt the generic Apache-2.0
+      multitape runtime proofs. THIRD_PARTY.md describes the changes.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4.37.0, Mathlib, CSLib and CSLib Frontier
+      prompting_notes: >-
+        Under Tobias Mömke’s direction, AI agents designed the Lean
+        definitions, developed and checked proofs, searched for an
+        independent rational witness and prepared the comparison statements.
+  notes: >-
+    The paper separately discloses the use of ChatGPT to develop the
+    arguments, draft the text and prepare computational checks.
+review:
+  status: agent-reviewed
+  notes: >-
+    Internal checks cover theorem statements, proof dependencies and
+    regression tests. No independent human review is claimed.
+status:
+  scope: >-
+    The comparison targets use rational amounts. The library extends
+    the bounds to real LP solutions with rational costs.
+    The approximation bounds of Theorems 1–3 are proved, including
+    the finite-size tour improvement and both path comparisons for
+    one output. The library implements the finite-size tour algorithm,
+    the transfer to prescribed paths and the 8.995130 path LP algorithm.
+    The latter constructs and rounds two regional networks. Two improvement
+    calls with a subset tour solver preserve the LP guarantee.
+    The comparison includes binary multitape machine statements. Each
+    algorithm has a time and space bound polynomial in the encoded input
+    length, including construction of the LPs and writing the output.
+    For the joint path guarantee the machine and degree may depend on ε.
+    The separate 8.995130 guarantee needs no tolerance parameter.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: ATSP.Palomar.binaryTour
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.binaryPath
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.binarySharp
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.pathLP
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.bothPaths
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.finiteTour
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.tour
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.prescribedPath
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.pathAtTwo
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.six
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.logarithmic
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.smallInstances
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.looplessCover
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.tourPrices
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.pathPrices
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.rankSplit
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.subtreeSplit
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: ATSP.Palomar.pricedSeed
+      file: Solution.lean
+      comparator_config: comparator.json
+fidelity:
+  divergences: >-
+    For Proposition 1 we use blocks of original vertices and a source
+    component of the marked part of the earliest low block.
+    Lemma 9 uses assignment duality and unit flows in place of splitting
+    off edges. We keep local minima of a vertex order on each cycle.
+    The pricing proof minimizes a single increasing, strictly concave
+    function of shore sizes on the support. Potentials use the opposite
+    sign convention. We use a newly generated rational certificate for
+    Proposition 2, since the advertised supplement was absent from the
+    version 1 source archive.
+    The path proof uses a shorter system of forward inequalities and
+    a direct rational proof for the auxiliary estimates in Appendices K–L.
